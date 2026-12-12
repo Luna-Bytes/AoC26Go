@@ -19,6 +19,15 @@ func stringToInts(s string) []int {
 	return result
 }
 
+func repeats(s, p string) bool {
+	for i := range len(s) {
+		if s[i] != p[i%len(p)] {
+			return false
+		}
+	}
+	return true
+}
+
 func Part1(s string) int {
 	ints := stringToInts(s)
 
