@@ -39,6 +39,28 @@ func runInstruction(in int, s string) (int, error) {
 	return in, fmt.Errorf("no instruction found for %s", s)
 }
 
+func recursiveLoop(o []string, showedUp map[int]bool, instructions []string) {
+	showedUp[compute(instructions)] = true
+	if len(instructions) == 3 {
+		return
+	}
+	for _, v := range o {
+		recursiveLoop(o, showedUp, append(instructions, v))
+	}
+}
+
+func compute(instructions []string) int {
+	total := 0
+	for _, s := range instructions {
+		after, err := runInstruction(total, s)
+		if err != nil {
+			panic(err)
+		}
+		total = after
+	}
+	return total
+}
+
 func Part1(s string) int {
 	return 0
 }
