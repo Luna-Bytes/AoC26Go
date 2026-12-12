@@ -38,7 +38,9 @@ func runTestFor(t *testing.T, d []byte, expected int) {
 	for i, m := range parseFile(d) {
 		t.Run(string(rune(i)), func(t *testing.T) {
 			got := Part1(m)
-			t.Errorf("expected %v, got %v", expected, got)
+			if got != expected {
+				t.Errorf("expected %v, got %v", expected, got)
+			}
 		})
 	}
 }
