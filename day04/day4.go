@@ -1,35 +1,49 @@
 package day04
 
-const possibleLetters = "?roygbv"
-
-func buildDictionary() map[rune]int {
-	dict := make(map[rune]int)
-	for i, letter := range possibleLetters {
-		dict[letter] = i
-	}
-	return dict
-}
-
-func stringToInts(s string) []int {
-	conversionTable := buildDictionary()
-	var result []int
-	for _, letter := range s {
-		result = append(result, conversionTable[letter])
-	}
-	return result
-}
-
 func repeats(s, p string) bool {
 	for i := range len(s) {
-		if s[i] != p[i%len(p)] {
+		if s[i] != '?' && s[i] != p[i%len(p)] {
 			return false
 		}
 	}
 	return true
 }
 
-func Part1(s string) int {
-	ints := stringToInts(s)
+func resolveQuestionMark(s, p string) (bool, int, rune) {
+	for i := range len(s) {
+		if s[i] == '?' {
+			continue
+		}
+		j := i % len(p)
+		if p[j] == '?' {
+			return true, j, rune(s[i])
+		}
+		if s[i] != p[j] {
+			break
+		}
+	}
+	return false, -1, '?'
+}
 
-	return len(ints)
+func Part1(s string) int {
+	if repeats(s, string(s[0])) {
+		return 1
+	}
+
+	pattern := string(s[0])
+	copied := 1
+
+	for !repeats(s, pattern) {
+		ok, i, l := resolveQuestionMark(s, pattern)
+		if ok {
+			tmp := []byte(pattern)
+			tmp[i] = byte(l)
+			pattern = string(tmp)
+		} else {
+			copied++
+			pattern = s[:copied]
+		}
+	}
+
+	return len(pattern)
 }
