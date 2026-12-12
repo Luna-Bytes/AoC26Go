@@ -62,5 +62,14 @@ func compute(instructions []string) int {
 }
 
 func Part1(s string) int {
-	return 0
+	options := strings.Fields(s)
+	showedUp := make(map[int]bool)
+
+	recursiveLoop(options, showedUp, []string{})
+
+	total := 0
+	for key := range showedUp {
+		total += key
+	}
+	return total
 }
