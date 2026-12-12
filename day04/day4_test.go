@@ -50,3 +50,32 @@ func TestPart1(t *testing.T) {
 	}
 	t.Log(total)
 }
+
+func TestPart2Example(t *testing.T) {
+	data, err := os.ReadFile("testdata/test2.txt")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("test.txt not found")
+	} else if err != nil {
+		t.Fatal(err)
+	}
+	s := strings.Join(strings.Fields(string(data)), "")
+	want := 16
+	got := Part1(s)
+
+	if got != want {
+		t.Errorf("got %d, want %d", got, want)
+	}
+}
+
+func TestPart2(t *testing.T) {
+	data, err := os.ReadFile("testdata/input.txt")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("test.txt not found")
+	} else if err != nil {
+		t.Fatal(err)
+	}
+	s := strings.Join(strings.Fields(string(data)), "")
+	got := Part1(s)
+
+	t.Log(got)
+}
