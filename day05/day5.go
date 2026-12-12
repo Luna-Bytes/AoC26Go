@@ -86,3 +86,29 @@ func Part1(s string) int {
 	}
 	return total
 }
+
+func Part2(s string) int {
+	options := strings.Fields(s)
+	showedUp := make(map[int]bool)
+
+	recursiveLoopWithSafeguard(options, showedUp, 0)
+
+	total := 0
+	for key := range showedUp {
+		total += key
+	}
+	return total
+}
+
+func recursiveLoopWithSafeguard(o []string, showedUp map[int]bool, value int) {
+	showedUp[value] = true
+	for _, v := range o {
+		next, err := runInstruction(value, v)
+		if err != nil {
+			panic(err)
+		}
+		if next < 10000 && !showedUp[next] {
+			recursiveLoopWithSafeguard(o, showedUp, next)
+		}
+	}
+}
