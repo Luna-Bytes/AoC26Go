@@ -9,7 +9,7 @@ import (
 )
 
 func parseFile(data []byte) []string {
-	return strings.Split(string(data), "\n")
+	return strings.Fields(string(data))
 }
 
 var testValues = [6]int{3, 2, 5, 4, 1, 1}
