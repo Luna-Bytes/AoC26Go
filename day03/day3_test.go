@@ -81,9 +81,23 @@ func TestPart2Examples(t *testing.T) {
 }
 
 func TestPart1(t *testing.T) {
+	data, err := os.ReadFile("testdata/input.txt")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip(".txt not found")
+	} else if err != nil {
+		t.Fatal(err)
+	}
 
+	t.Log(Part1(parseFile(data)[0]))
 }
 
 func TestPart2(t *testing.T) {
+	data, err := os.ReadFile("testdata/input.txt")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip(".txt not found")
+	} else if err != nil {
+		t.Fatal(err)
+	}
 
+	t.Log(Part2(parseFile(data)[0]))
 }
