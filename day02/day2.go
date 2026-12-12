@@ -3,7 +3,6 @@ package day02
 import (
 	"cmp"
 	"slices"
-	"strconv"
 )
 
 type distances map[string]map[string]int
@@ -54,9 +53,9 @@ func toCount(s string) map[string]int {
 	return m
 }
 
-type counts struct {
-	letter string
-	count  int
+type kvdistances struct {
+	letter   string
+	distance int
 }
 
 func getNextLetter(dict distances, lastLetter string, count map[string]int) string {
@@ -64,21 +63,24 @@ func getNextLetter(dict distances, lastLetter string, count map[string]int) stri
 		return lastLetter
 	}
 
-	entries := make([]counts, 0, len(count))
-	for id, c := range count {
-		entries = append(entries, counts{id, c})
+	convertedDict := dict[lastLetter]
+
+	entries := make([]kvdistances, 0, len(dict))
+
+	for letter, distance := range convertedDict {
+		entries = append(entries, kvdistances{letter, distance})
 	}
 
-	slices.SortFunc(entries, func(a, b counts) int {
-		if c := cmp.Compare(b.count, a.count); c != 0 {
+	slices.SortFunc(entries, func(a, b kvdistances) int {
+		if c := cmp.Compare(b.distance, a.distance); c != 0 {
 			return c
 		}
-		return cmp.Compare(b.count, a.count)
+		return cmp.Compare(b.distance, a.distance)
 	})
 
-	for letter, count := range entries {
-		if count.count > 0 {
-			return string(rune(letter))
+	for _, entry := range entries {
+		if count[entry.letter] > 0 {
+			return entry.letter
 		}
 	}
 	panic("no letter found")
@@ -90,13 +92,15 @@ func Part2(letters string) int {
 
 	var totalDistance int
 	var lastLetter string = "r"
-	for _, letter := range letters {
-		distanceToNext, ok := dict[string(lastLetter)]
+	for range letters {
+		nextLetter := getNextLetter(dict, lastLetter, count)
+		distanceToNext, ok := dict[string(lastLetter)][nextLetter]
 		if !ok {
 			panic(ok)
 		}
-		totalDistance += distanceToNext[string(letter)]
-		lastLetter = string(letter)
+		totalDistance += distanceToNext
+		lastLetter = nextLetter
+		count[nextLetter]--
 	}
 	return totalDistance
 }

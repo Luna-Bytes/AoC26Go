@@ -88,3 +88,14 @@ func TestPart1Input(t *testing.T) {
 
 	t.Log(Part1(string(data)))
 }
+
+func TestPart2Input(t *testing.T) {
+	data, err := os.ReadFile("testdata/input.txt")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("input.txt not found")
+	} else if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Log(Part2(string(data)))
+}
