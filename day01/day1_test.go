@@ -1,4 +1,4 @@
-package day1
+package day01
 
 import (
 	"errors"
@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-func TestPart1Example(t *testing.T) {
+func TestExamples(t *testing.T) {
 	data, err := os.ReadFile("testdata/example.txt")
 	if errors.Is(err, fs.ErrNotExist) {
 		t.Skip("example.txt not found")
