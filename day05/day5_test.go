@@ -4,7 +4,6 @@ import (
 	"errors"
 	"io/fs"
 	"os"
-	"strings"
 	"testing"
 )
 
@@ -15,7 +14,7 @@ func TestPart1Example(t *testing.T) {
 	} else if err != nil {
 		t.Fatal(err)
 	}
-	s := strings.Join(strings.Fields(string(data)), "")
+	s := string(data)
 
 	want := 4268
 	got := Part1(s)
@@ -31,7 +30,7 @@ func TestPart1(t *testing.T) {
 	} else if err != nil {
 		t.Fatal(err)
 	}
-	s := strings.Join(strings.Fields(string(data)), "")
+	s := string(data)
 
 	t.Log(Part1(s))
 }
