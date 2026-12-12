@@ -16,9 +16,22 @@ var instructions = []instruction{
 	{regexp.MustCompile(`^\[(\d)]$`), func(in int, args []int) int { return in*10 + args[0] }},
 	{regexp.MustCompile(`^\[\*(\d)]$`), func(in int, args []int) int { return in * args[0] }},
 	{regexp.MustCompile(`^\[/(\d)]$`), func(in int, args []int) int { return in / args[0] }},
-	{regexp.MustCompile(`^\[(\d)->(\d)]$`), func(in int, args []int) int { return 0 }}, //TODO
-	{regexp.MustCompile(`^\[oct]$`), func(in int, args []int) int { return 0 }},        //TODO
-	{regexp.MustCompile(`^\[bksp]$`), func(in int, args []int) int { return 0 }},       //TODO
+	{regexp.MustCompile(`^\[(\d)->(\d)]$`), func(in int, args []int) int {
+		s := strconv.Itoa(in)
+		s = strings.ReplaceAll(s, strconv.Itoa(args[0]), strconv.Itoa(args[1]))
+		res, _ := strconv.Atoi(s)
+		return res
+	}},
+	{regexp.MustCompile(`^\[oct]$`), func(in int, args []int) int {
+		res, _ := strconv.Atoi(strconv.FormatInt(int64(in), 8)) // had to look that up
+		return res
+	}},
+	{regexp.MustCompile(`^\[bksp]$`), func(in int, args []int) int {
+		if in < 10 {
+			return 0
+		}
+		return in / 10
+	}},
 }
 
 func runInstruction(in int, s string) (int, error) {
