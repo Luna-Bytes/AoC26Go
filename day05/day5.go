@@ -1,5 +1,44 @@
 package day05
 
+import (
+	"fmt"
+	"regexp"
+	"strconv"
+	"strings"
+)
+
+type instruction struct {
+	re  *regexp.Regexp
+	run func(in int, args []int) int
+}
+
+var instructions = []instruction{
+	{regexp.MustCompile(`^\[(\d)]$`), func(in int, args []int) int { return in*10 + args[0] }},
+	{regexp.MustCompile(`^\[\*(\d)]$`), func(in int, args []int) int { return in * args[0] }},
+	{regexp.MustCompile(`^\[/(\d)]$`), func(in int, args []int) int { return in / args[0] }},
+	{regexp.MustCompile(`^\[(\d)->(\d)]$`), func(in int, args []int) int { return 0 }}, //TODO
+	{regexp.MustCompile(`^\[oct]$`), func(in int, args []int) int { return 0 }},        //TODO
+	{regexp.MustCompile(`^\[bksp]$`), func(in int, args []int) int { return 0 }},       //TODO
+}
+
+func runInstruction(in int, s string) (int, error) {
+	for _, i := range instructions {
+		if i.re.MatchString(s) {
+			substr := i.re.FindStringSubmatch(s)
+			args := make([]int, len(substr)-1)
+			for j, v := range substr[1:] {
+				n, err := strconv.Atoi(v)
+				if err != nil {
+					return in, err
+				}
+				args[j] = n
+			}
+			return i.run(in, args), nil
+		}
+	}
+	return in, fmt.Errorf("no instruction found for %s", s)
+}
+
 func Part1(s string) int {
 	return 0
 }
