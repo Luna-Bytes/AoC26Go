@@ -34,10 +34,17 @@ func TestParser(t *testing.T) {
 	t.Log(parseFile(data))
 }
 
-func runTestFor(t *testing.T, d []byte, expected int) {
+func runTest(t *testing.T, d []byte, expected int, part int) {
 	for i, m := range parseFile(d) {
 		t.Run(string(rune(i)), func(t *testing.T) {
-			got := Part1(m)
+			var got int
+			switch part {
+			case 2:
+				got = Part2(m)
+				break
+			default:
+				got = Part1(m)
+			}
 			if got != expected {
 				t.Errorf("expected %v, got %v", expected, got)
 			}
@@ -51,16 +58,26 @@ func TestPart1Examples(t *testing.T) {
 	for i, testFile := range testFilesPart1 {
 		data, err := os.ReadFile("testdata/part1/" + testFile)
 		if errors.Is(err, fs.ErrNotExist) {
-			t.Skip("input.txt not found")
+			t.Skip(".txt not found")
 		} else if err != nil {
 			t.Fatal(err)
 		}
-		runTestFor(t, data, expects[i])
+		runTest(t, data, expects[i], 1)
 	}
 }
 
 func TestPart2Examples(t *testing.T) {
-
+	testFilesPart2 := [4]string{"1s.txt", "5.txt", "6s.txt", "196.txt"}
+	expects := [4]int{1, 5, 6, 196}
+	for i, testFile := range testFilesPart2 {
+		data, err := os.ReadFile("testdata/part2/" + testFile)
+		if errors.Is(err, fs.ErrNotExist) {
+			t.Skip(".txt not found")
+		} else if err != nil {
+			t.Fatal(err)
+		}
+		runTest(t, data, expects[i], 2)
+	}
 }
 
 func TestPart1(t *testing.T) {
