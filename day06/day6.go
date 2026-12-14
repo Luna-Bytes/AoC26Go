@@ -6,8 +6,6 @@ import (
 	"strings"
 )
 
-var re = regexp.MustCompile(`(?m)^(\d)-(\d)(?:,(\d))*$`)
-
 func PassData(data []byte) [][]int {
 	lines := strings.Fields(string(data))
 	var relations [][]int
