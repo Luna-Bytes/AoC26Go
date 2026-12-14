@@ -76,3 +76,13 @@ func Part1(data []byte) int {
 
 	return result
 }
+
+type Point struct {
+	X int
+	Y int
+}
+
+func Part2(data []byte) Point {
+	//TODO everything
+	return Point{20, 20}
+}
