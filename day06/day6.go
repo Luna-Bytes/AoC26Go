@@ -83,6 +83,9 @@ type Point struct {
 }
 
 func Part2(data []byte) Point {
+	relations := PassData(data)
+	ll := RelationToLinkedList(relations)
 	//TODO everything
+
 	return Point{20, 20}
 }
