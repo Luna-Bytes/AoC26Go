@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-type linkedList map[int][]int
+type LinkedList map[int][]int
 
 func PassData(data []byte) [][]int {
 	lines := strings.Fields(string(data))
@@ -27,8 +27,8 @@ func PassData(data []byte) [][]int {
 	return relations
 }
 
-func RelationToLinkedList(relations [][]int) linkedList {
-	linkedList := make(linkedList)
+func RelationToLinkedList(relations [][]int) LinkedList {
+	linkedList := make(LinkedList)
 
 	for _, relation := range relations {
 		a := relation[0]
@@ -40,7 +40,7 @@ func RelationToLinkedList(relations [][]int) linkedList {
 	return linkedList
 }
 
-func AddEdge(ll linkedList, a, b int) {
+func AddEdge(ll LinkedList, a, b int) {
 	ll[a] = append(ll[a], b)
 	ll[b] = append(ll[b], a)
 }
