@@ -1,10 +1,11 @@
 package day06
 
 import (
-	"regexp"
 	"strconv"
 	"strings"
 )
+
+type linkedList map[int][]int
 
 func PassData(data []byte) [][]int {
 	lines := strings.Fields(string(data))
@@ -26,8 +27,27 @@ func PassData(data []byte) [][]int {
 	return relations
 }
 
+func RelationToLinkedList(relations [][]int) linkedList {
+	linkedList := make(linkedList)
+
+	for _, relation := range relations {
+		a := relation[0]
+		for _, b := range relation[1:] {
+			AddEdge(linkedList, a, b)
+		}
+	}
+
+	return linkedList
+}
+
+func AddEdge(ll linkedList, a, b int) {
+	ll[a] = append(ll[a], b)
+	ll[b] = append(ll[b], a)
+}
+
 func Part1(data []byte) int {
 	relations := PassData(data)
+	ll := RelationToLinkedList(relations)
 
-	return len(relations) //TODO
+	return len(ll) //TODO
 }
