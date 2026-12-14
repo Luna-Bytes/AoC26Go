@@ -21,3 +21,14 @@ func TestPart1Example(t *testing.T) {
 		t.Errorf("got %d, want %d", got, want)
 	}
 }
+
+func TestPart1(t *testing.T) {
+	data, err := os.ReadFile("testdata/input.txt")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("input.txt not found")
+	} else if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Log(Part1(data))
+}
