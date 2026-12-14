@@ -1,6 +1,7 @@
 package day06
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -45,9 +46,33 @@ func AddEdge(ll LinkedList, a, b int) {
 	ll[b] = append(ll[b], a)
 }
 
+func deleteNodeAndEdges(ll LinkedList, node int) {
+	neighbors := ll[node]
+	delete(ll, node)
+	for _, n := range neighbors {
+		ll[n] = slices.DeleteFunc(ll[n], func(r int) bool { return r == node })
+	}
+}
+
 func Part1(data []byte) int {
 	relations := PassData(data)
 	ll := RelationToLinkedList(relations)
 
-	return len(ll) //TODO
+	for len(ll) > 1 {
+		deleteQueue := make([]int, 1)
+		for node := range ll {
+			if len(ll[node]) < 4 {
+				deleteQueue = append(deleteQueue, node)
+			}
+		}
+		for _, node := range deleteQueue {
+			deleteNodeAndEdges(ll, node)
+		}
+	}
+	var result int
+	for node := range ll {
+		result = node
+	}
+
+	return result
 }
